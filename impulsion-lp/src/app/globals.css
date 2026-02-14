@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* Backgrounds */
+  --color-bg-0: #000000;
+  --color-bg-1: #0A2F1E;
+  --color-bg-2: #0E3B26;
+
+  /* Brand */
+  --color-primary: #2DFF6F;
+  --color-primary-hover: #2DBE63;
+  --color-primary-soft: rgba(45, 255, 111, 0.14);
+
+  /* Text */
+  --color-text-1: #FFFFFF;
+  --color-text-2: rgba(255, 255, 255, 0.70);
+  --color-text-3: rgba(255, 255, 255, 0.50);
+
+  /* Borders */
+  --color-border-1: rgba(255, 255, 255, 0.08);
+  --color-border-brand: rgba(45, 255, 111, 0.22);
+
+  /* Focus */
+  --focus-ring: rgba(45, 255, 111, 0.45);
+
+  /* Gradients */
+  --background-image-grad-hero: radial-gradient(circle at 30% 30%, #2DFF6F 0%, #2DBE63 35%, #0E3B26 70%, #000000 100%);
+
+  /* Shadows */
+  --shadow-soft: 0px 10px 30px rgba(0, 0, 0, 0.30);
+  --shadow-glow-primary: 0 0 40px rgba(45, 255, 111, 0.35);
+  --shadow-glow-soft: 0 0 90px rgba(45, 255, 111, 0.15);
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* Fonts */
+  --font-heading: var(--font-space), sans-serif;
+  --font-display: var(--font-space), sans-serif;
+  --font-body: var(--font-body), sans-serif;
+
+  /* Spacing */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-30: 7.5rem;
+
+  /* Screen sizes - using standard container widths */
+  --container-padding: 1rem;
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1400px;
+}
+
+/* Custom Utilities for Container if needed, though T4 handles it via theme */
+/* But 'container' utility needs to be configured or used slightly differently in v4 if defaults change */
+/* In t4 basic 'container' class exists but behaves differently. Let's ensure standard behavior via utility */
+
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (min-width: 640px) {
+    max-width: 640px;
+  }
+
+  @media (min-width: 768px) {
+    max-width: 768px;
+  }
+
+  @media (min-width: 1024px) {
+    max-width: 1024px;
+  }
+
+  @media (min-width: 1280px) {
+    max-width: 1280px;
+  }
+
+  @media (min-width: 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-0);
+    color: var(--color-text-1);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 120s linear infinite;
+}
